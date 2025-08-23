@@ -29,11 +29,19 @@ class ChatAPIView(APIView):
             llm_response = get_llm_response(system_prompt, user_message)
 
             return Response(
-                {"response": llm_response},
+                {
+                    "success": True,
+                    "data": {
+                        "response": llm_response
+                    }
+                },
                 status=status.HTTP_200_OK,
             )
         except Exception as e:
             return Response(
-                {"Error": f"Failed to get LLM response: {str(e)}"},
+                {
+                    "success": False,
+                    "error": f"Failed to get LLM response: {str(e)}"
+                },
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR,
             )
