@@ -1,5 +1,6 @@
 django
 django-rest-framework
-requests
 langgraph 
 langchain-core
+python-dotenv
+groq
