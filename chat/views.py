@@ -1,6 +1,7 @@
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
+from .llm import get_llm_response
 
 
 class ChatAPIView(APIView):
@@ -12,7 +13,7 @@ class ChatAPIView(APIView):
         Returns:
             Response: The response object containing the message received.
             If the message is blank, it returns an error.
-            If the message is not blank, it returns a response.
+            If the message is not blank, it returns a response using the LLM.
         """
 
         user_message = request.data.get('message')
@@ -23,9 +24,16 @@ class ChatAPIView(APIView):
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
-        message_response = f"You said: {user_message}"
+        try:
+            system_prompt = "You are a helpful AI assistant. Provide clear, concise, and helpful responses to user queries."
+            llm_response = get_llm_response(system_prompt, user_message)
 
-        return Response(
-            {"response": message_response},
-            status=status.HTTP_200_OK,
-        )
+            return Response(
+                {"response": llm_response},
+                status=status.HTTP_200_OK,
+            )
+        except Exception as e:
+            return Response(
+                {"Error": f"Failed to get LLM response: {str(e)}"},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            )
