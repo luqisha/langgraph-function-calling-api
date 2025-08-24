@@ -1,6 +1,7 @@
 django
 django-rest-framework
 langgraph 
+langchain
 langchain-core
 python-dotenv
 groq
