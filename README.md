@@ -4,11 +4,30 @@ A Django-based chat API that integrates with LangGraph for intelligent conversat
 
 ## ✨ Features
 
-- **Intelligent Chat API**: Powered by LangGraph with function calling capabilities
+- **Intelligent Chat API**: Powered by LangGraph and Llama3 with with agent capable of function calling
 - **Conversation History**: All conversations are automatically stored in the database
 - **Admin Interface**: View and manage conversation history through Django admin
 - **Structured API Responses**: Consistent response format with proper error handling
 - **RESTful Design**: Clean API endpoints following REST principles
+
+🔄 Agent Flow
+
+```text
+  User Message
+      ↓
+  API Endpoint (Django REST)
+      ↓
+  Agent (LangGraph + Llama 3)
+      ↓
+      │
+      │
+      │--→  Calls tools (if needed)
+      │           │
+      │     Tool Executed
+      │           │
+      ↓           ↓
+      Final Response ---→ API Endpoint
+```
 
 ## 🔧 Prerequisites
 
