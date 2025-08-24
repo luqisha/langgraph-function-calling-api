@@ -75,7 +75,12 @@ def get_current_weather(city: str) -> str:
 get_current_time_tool = Tool(
     name="get_current_time",
     description="Get the current time and date. No parameters required.",
-    func=get_current_time
+    func=get_current_time,
+    args_schema={
+        "type": "object",
+        "properties": {},
+        "required": []
+    }
 )
 
 get_current_weather_tool = Tool(
@@ -93,6 +98,7 @@ get_current_weather_tool = Tool(
         "required": ["city"]
     }
 )
+
 
 # List of all tools
 TOOLS = [get_current_time_tool, get_current_weather_tool]
