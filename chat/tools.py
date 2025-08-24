@@ -74,14 +74,24 @@ def get_current_weather(city: str) -> str:
 # Create LangChain Tool instances
 get_current_time_tool = Tool(
     name="get_current_time",
-    description="Get the current time.",
+    description="Get the current time and date. No parameters required.",
     func=get_current_time
 )
 
 get_current_weather_tool = Tool(
     name="get_current_weather",
-    description="Get the current weather for a given city using Open-Meteo API.",
-    func=get_current_weather
+    description="Get the current weather for a specific city. Requires the city name as a parameter.",
+    func=get_current_weather,
+    args_schema={
+        "type": "object",
+        "properties": {
+            "city": {
+                "type": "string",
+                "description": "The name of the city to get weather information for"
+            }
+        },
+        "required": ["city"]
+    }
 )
 
 # List of all tools

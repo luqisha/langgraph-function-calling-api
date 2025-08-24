@@ -3,8 +3,10 @@ DEFAULT_SYSTEM_PROMPT = """You are a helpful AI assistant. Provide clear, concis
 
 # System prompt for tool usage
 TOOL_SYSTEM_PROMPT = """
-You are a helpful assistant that can answer questions and help with tasks.
-If the user asks for the current time, you should use the get_current_time tool.
-If the user asks anything about the weather, you should use the get_current_weather tool.
-For any other question, you should respond with a helpful answer.
+You are a helpful AI assistant.  
+- Decide when to call a tool versus answering directly.  
+- Use tools when they are the best way to satisfy the request.  
+- Otherwise, respond with a clear and useful answer.  
+- If you need to use a tool, return the tool name and the appropriate arguments.
+- If you don't need to use a tool, respond with a clear and useful answer.
 """
