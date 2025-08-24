@@ -1,7 +1,7 @@
 from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
-from .llm import get_llm_response
+from .agents import run_agent_with_tools
 
 
 class ChatAPIView(APIView):
@@ -13,7 +13,7 @@ class ChatAPIView(APIView):
         Returns:
             Response: The response object containing the message received.
             If the message is blank, it returns an error.
-            If the message is not blank, it returns a response using the LLM.
+            If the message is not blank, it returns a response using the LLM with function calling.
         """
 
         user_message = request.data.get('message')
@@ -25,8 +25,8 @@ class ChatAPIView(APIView):
             )
 
         try:
-            system_prompt = "You are a helpful AI assistant. Provide clear, concise, and helpful responses to user queries."
-            llm_response = get_llm_response(system_prompt, user_message)
+            # Use the LangGraph agent with function calling
+            llm_response = run_agent_with_tools(user_message)
 
             return Response(
                 {
@@ -37,11 +37,14 @@ class ChatAPIView(APIView):
                 },
                 status=status.HTTP_200_OK,
             )
-        except Exception as e:
+        except Exception:
             return Response(
                 {
                     "success": False,
-                    "error": f"Failed to get LLM response: {str(e)}"
+                    "error": {
+                        "type": status.HTTP_500_INTERNAL_SERVER_ERROR,
+                        "message": "Internal Server Error"
+                    }
                 },
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR,
             )
