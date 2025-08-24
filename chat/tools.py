@@ -1,5 +1,7 @@
 from datetime import datetime
 import requests
+from langchain.tools import Tool
+from langchain_core.utils.function_calling import convert_to_openai_tool
 
 
 def get_current_time() -> str:
@@ -16,7 +18,7 @@ def get_current_weather(city: str) -> str:
         A string with the weather in the given city.
     """
 
-    timestamp = get_current_time()
+    timestamp = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
 
     try:
         # First, get coordinates for the city using Open-Meteo Geocoding API
@@ -67,3 +69,23 @@ def get_current_weather(city: str) -> str:
     except requests.RequestException as e:
         print(f"Error fetching weather data: {str(e)}")
         return f"Sorry, couldn't fetch weather data for the {city}."
+
+
+# Create LangChain Tool instances
+get_current_time_tool = Tool(
+    name="get_current_time",
+    description="Get the current time.",
+    func=get_current_time
+)
+
+get_current_weather_tool = Tool(
+    name="get_current_weather",
+    description="Get the current weather for a given city using Open-Meteo API.",
+    func=get_current_weather
+)
+
+# List of all tools
+TOOLS = [get_current_time_tool, get_current_weather_tool]
+
+# Convert LangChain tools to OpenAI-compatible format for Groq
+TOOL_SCHEMAS = [convert_to_openai_tool(tool) for tool in TOOLS]
