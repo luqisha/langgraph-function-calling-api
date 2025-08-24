@@ -2,6 +2,7 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from rest_framework import status
 from .agents import run_agent_with_tools
+from .models import ConversationHistory
 
 
 class ChatAPIView(APIView):
@@ -34,6 +35,12 @@ class ChatAPIView(APIView):
         try:
             # Use the LangGraph agent with function calling
             llm_response = run_agent_with_tools(user_message)
+
+            # Save the conversation to the database
+            ConversationHistory.objects.create(  # type: ignore
+                user_message=user_message,
+                assistant_response=llm_response
+            )
 
             return Response(
                 {
