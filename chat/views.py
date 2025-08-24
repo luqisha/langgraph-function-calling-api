@@ -20,7 +20,14 @@ class ChatAPIView(APIView):
 
         if not user_message:
             return Response(
-                {"error": "Blank message provided"},
+                {
+                    "success": False,
+                    "error": {
+                        "code": "BLANK_MESSAGE",
+                        "message": "Message cannot be blank",
+                        "details": "Please provide a non-empty message"
+                    }
+                },
                 status=status.HTTP_400_BAD_REQUEST,
             )
 
@@ -32,7 +39,7 @@ class ChatAPIView(APIView):
                 {
                     "success": True,
                     "data": {
-                        "response": llm_response
+                        "response": llm_response,
                     }
                 },
                 status=status.HTTP_200_OK,
@@ -42,8 +49,9 @@ class ChatAPIView(APIView):
                 {
                     "success": False,
                     "error": {
-                        "type": status.HTTP_500_INTERNAL_SERVER_ERROR,
-                        "message": "Internal Server Error"
+                        "code": "INTERNAL_ERROR",
+                        "message": "An internal server error occurred",
+                        "details": "Please try again later"
                     }
                 },
                 status=status.HTTP_500_INTERNAL_SERVER_ERROR,
